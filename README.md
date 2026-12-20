@@ -4,6 +4,14 @@ An open-source framework for reporting neighborhood issues and tracking repairs.
 
 **Project status** · This is a self-hosted framework. The [project demo](https://civiclens.space) illustrates the workflow. It does not send reports to a municipality. Use fictional examples and sample photos.
 
+## Who should handle a repair?
+
+A broken streetlight belongs with the department responsible for lighting. Picking the least busy officer across the entire city could send it to the wrong team.
+
+CivicLens [checks the department first](civiclens-backend/app/services/report_service.py#L1295), then ranks officers within that team. If nobody is available, the administrator gets an error and the report stays with its department. That can delay a repair, but it keeps responsibility clear. An administrator can also [assign an officer manually](civiclens-backend/app/api/v1/reports.py#L991).
+
+To check the boundary locally, create a test department with no officers and a second department with an available officer. Assign a report to the first department and try automatic assignment. Verify that the second department receives no work.
+
 ## Try the workflow
 
 1. As a resident, report a broken streetlight and mark it on the map.

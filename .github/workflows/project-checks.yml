@@ -1,4 +1,4 @@
-name: Admin components
+name: Dashboard and backend checks
 on:
   workflow_dispatch:
   push:
@@ -8,6 +8,18 @@ on:
 permissions:
   contents: read
 jobs:
+  backend-syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Compile the backend application
+        run: python -m compileall -q civiclens-backend/app
   components:
     runs-on: ubuntu-latest
     timeout-minutes: 10
