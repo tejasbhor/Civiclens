@@ -1,26 +1,16 @@
 # CivicLens
 
-**A full-stack civic issue management platform connecting citizens, field officers, and administrators.**
+An open-source framework for reporting neighborhood issues and tracking repairs. A community can host its own instance, configure departments, and give residents a way to follow a report from the first photo to the final inspection.
 
-CivicLens bridges the gap between residents and their municipal governments. Citizens file infrastructure complaints — potholes, broken streetlights, water leaks, drainage failures — directly from a mobile app or web portal. An on-device AI engine classifies each report, routes it to the correct municipal department, and assigns it to a field officer. The entire lifecycle from submission to resolution is fully tracked, audited, and visualized on an administrator dashboard.
+**Project status** · This is a self-hosted framework. The [project demo](https://civiclens.space) illustrates the workflow. It does not send reports to a municipality. Use fictional examples and sample photos.
 
-Built as a production-grade monorepo spanning a FastAPI backend, a React + Vite citizen portal, a Next.js admin dashboard, and a React Native mobile application.
+## Try the workflow
 
----
+1. As a resident, report a broken streetlight and mark it on the map.
+2. As an administrator, review the suggested category and assign the report to a field officer.
+3. As the officer, add before and after photos for review. Check the status timeline as the resident.
 
-## Live Demo
-
-The platform is deployed on **Oracle Cloud Infrastructure (OCI ARM64)** with auto-provisioned TLS via Caddy:
-
-| Surface | URL |
-|---|---|
-| Citizen Portal | [https://civiclens.space](https://civiclens.space) |
-| Admin Dashboard | [https://admin.civiclens.space](https://admin.civiclens.space) |
-| REST API (Swagger) | [https://api.civiclens.space/docs](https://api.civiclens.space/docs) |
-
-> **Demo OTP:** Set `ENABLE_DEMO_OTP=true` on the server to display the OTP inline for presentation purposes. In production this is always `false`.
-
----
+[Run locally](#local-development-setup) · [Explore the architecture](#architecture) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 ## Mobile App
 
@@ -288,6 +278,8 @@ Scan the QR code with the **Expo Go** app (development) or a custom EAS developm
 
 ## Production Deployment
 
+The domains and infrastructure below describe an example installation. Substitute your own domains and credentials before deploying.
+
 The full production stack runs on a single **OCI ARM64 instance** (VM.Standard.A1.Flex, 4 OCPU / 24 GB RAM) orchestrated with Docker Compose.
 
 For a complete walk-through of the OCI-specific configuration, see [docs/OCI_PRODUCTION_SETUP.md](docs/OCI_PRODUCTION_SETUP.md).
@@ -341,7 +333,7 @@ eas build --profile preview --platform android
 eas build --profile production --platform android
 ```
 
-Production API URLs are injected at build time via `eas.json`, so the APK always points to the live backend regardless of developer machine configuration.
+The APK uses the API configured at build time. Set your own API URL in `eas.json` and rebuild for your instance.
 
 ---
 
@@ -501,4 +493,4 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-*CivicLens was designed and built as a learning project, with the goal of exploring full-stack production patterns across backend APIs, web portals, mobile applications, AI integration, DevOps, and cloud deployment — from the first commit to a live multi-service deployment.*
+*CivicLens was designed and built as a learning project, with the goal of exploring full-stack production patterns across backend APIs, web portals, mobile applications, AI integration, DevOps, and cloud deployment — from the first commit to a self-hosted deployment.*
